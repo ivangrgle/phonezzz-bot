@@ -8,7 +8,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 TOKEN = "9210886564:AAECPe-kZAJKwUtxoNKey0vVs_F6Lt9SWbQ"
 CHANNEL_ID = "@grgle"
 CHANNEL_URL = "https://t.me/grgle"
-GAME_URL = "https://github.io/phonezzz/"
+GAME_URL = "https://ivangrgle.github.io/phonezzz/"
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
