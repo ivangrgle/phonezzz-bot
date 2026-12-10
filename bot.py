@@ -1,10 +1,12 @@
+import os
 import asyncio
+from aiohttp import web
 from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import CommandStart
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 TOKEN = "9210886564:AAECPe-kZAJKwUtxoNKey0vVs_F6Lt9SWbQ"
-CHANNEL_ID = "@grgle"  # юзернейм канала с @
+CHANNEL_ID = "@grgle"
 CHANNEL_URL = "https://t.me/grgle"
 GAME_URL = "https://github.io/phonezzz/"
 
@@ -57,7 +59,17 @@ async def check_sub_callback(callback: types.CallbackQuery):
     else:
         await callback.answer("❌ Ты еще не подписался на канал!", show_alert=True)
 
+async def health(request):
+    return web.Response(text="OK")
+
 async def main():
+    app = web.Application()
+    app.router.add_get("/", health)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 10000))
+    await web.TCPSite(runner, "0.0.0.0", port).start()
+    await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
